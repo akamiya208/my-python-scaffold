@@ -1,0 +1,54 @@
+[project]
+name = "my-python-scaffold"
+version = "1.0.0"
+description = "my-python-scaffold"
+requires-python = ">=3.15"
+dependencies = []
+
+[tool.ruff.lint]
+extend-select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "C90", # mccabe complexity
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "PL",  # Pylint
+    "UP",  # pyupgrade
+    "D",   # pydocstyle
+]
+ignore = [
+    # Docstring style conflict (D203 / D213 との競合回避)
+    "D211", # multi-line-summary-before-start (D203 を無効化してこちらを採用する場合は D211 を ignore)
+    "D212", # multi-line-summary-first-line (D213 の 2 行目開始を採用)
+
+    # Ruff formatter と競合するルール
+    # https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules
+    "W191",
+    "E111",
+    "E114",
+    "E117",
+    "D203",
+    "D206",
+    "D300",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+strict = true
+
+[tool.uv]
+prerelease = "disallow"
+
+[dependency-groups]
+dev = [
+    "editorconfig-checker>=3.2.0",
+    "mypy>=1.15.0",
+    "ruff>=0.9.0",
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "pytest-html>=4.1.0",
+    "pytest-mock>=3.14.0"
+]

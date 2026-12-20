@@ -1,0 +1,48 @@
+version: "3"
+
+set:
+  - errexit
+  - nounset
+  - pipefail
+
+tasks:
+  default:
+    desc: 利用可能なタスク一覧を表示します
+    cmds:
+      - task --list
+
+  install:
+    desc: 仮想環境の作成と依存関係（開発用含む）の同期
+    cmds:
+      - uv sync
+    sources:
+      - pyproject.toml
+      - uv.lock
+      - .python-version
+      - src/**/*.py
+
+  fmt:
+    desc: コードフォーマットを実行します (Ruff)
+    deps:
+      - sync
+    cmds:
+      - uv run ruff check --fix {{.FILES}}
+      - uv run ruff format {{.FILES}}
+    vars:
+      FILES: '{{.CLI_ARGS | default "src"}}'
+
+  lint:
+    desc: 静的解析を実行します (Ruff, mypy, editorconfig-checker)
+    deps:
+      - sync
+    cmds:
+      - uv run ec
+      - uv run ruff check
+      - uv run mypy .
+
+  test:
+    desc: テストとカバレッジ計測を実行します (pytest)
+    deps:
+      - sync
+    cmds:
+      - uv run pytest {{.CLI_ARGS}}

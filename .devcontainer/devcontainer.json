@@ -1,0 +1,30 @@
+{
+  "name": "my-python-scaffold",
+  "dockerComposeFile": ["../docker-compose.yaml"],
+  "service": "python3",
+  "workspaceFolder": "/app",
+  "postCreateCommand": "task install",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "fish",
+        "[python]": {
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.fixAll": "always"
+          },
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["tests"]
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.mypy-type-checker",
+        "charliermarsh.ruff",
+        "task.vscode-task",
+        "EditorConfig.EditorConfig"
+      ]
+    }
+  }
+}
